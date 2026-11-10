@@ -4,7 +4,7 @@ if (!(New-Object Security.Principal.WindowsPrincipal([Security.Principal.Windows
     exit
 }
 
-$packages = @(
+$system_packages = @(
     # core
     "7zip.7zip",
     "Git.Git",
@@ -16,7 +16,7 @@ $packages = @(
     "Google.Chrome",
 
     # font
-    "SourceFoundry.HackFonts",
+    # "DEVCOM.JetBrainsMonoNerdFont",
 
     # console
     "Microsoft.PowerShell",
@@ -34,12 +34,14 @@ $packages = @(
     # utility
     "Microsoft.PowerToys",
     "Microsoft.Sysinternals",
-    "RustDesk.RustDesk",
-    "SumatraPDF.SumatraPDF",
     "ScooterSoftware.BeyondCompare.5", #....... apply license
     "FineprintSoftware.FinePrint", #........... apply license, icon(s) in wrong start menu
     "den4b.ReNamer", #......................... apply license
     "REALiX.HWiNFO",
+    "qBittorrent.qBittorrent",
+    "AppWork.JDownloader",
+    "Oracle.VirtualBox",
+    "Highresolution.X-MouseButtonControl",
 
     # audio
     "Audacity.Audacity",
@@ -58,8 +60,10 @@ $packages = @(
 
     # print/scan
     "Cyanfish.NAPS2",
+    "QZIndustries.QZTray",
 
     # 3d / cad
+    "3Dconnexion.3DxWare.10",
     "BlenderFoundation.Blender", #............. icon(s) in wrong start menu
     "FreeCAD.FreeCAD",
     "KiCad.KiCad",
@@ -67,6 +71,7 @@ $packages = @(
 
     # text
     # "calibre.calibre",
+    "KDE.Okular",
     "JohnMacFarlane.Pandoc",
 
     # programming
@@ -74,6 +79,7 @@ $packages = @(
     "WerWolv.ImHex",
     
     # storage
+    "PowerSoftware.AnyBurn",
     "Rclone.Rclone",
     "Rufus.Rufus",
     "AntibodySoftware.WizTree",
@@ -85,30 +91,10 @@ $packages = @(
     "Microsoft.OpenJDK.21" #................... for minecraft / prism launcher
 "")
 
-$packages | ForEach-Object { if ($_) { winget install --scope machine -e --id $_ }}
+$user_packages = @(
+    "Microsoft.WindowsTerminal",
+    "PrismLauncher.PrismLauncher"
+"")
 
-# no machine scope
-winget install -e --id "Microsoft.WindowsTerminal"
-winget install -e --id "PrismLauncher.PrismLauncher"
-
-# SERVARR PACKAGES
-if ((Read-Host "Install Servarr Packages? (y/n)") -eq "y")
-{
-    winget install -e --id "Plex.PlexMediaServer"
-    winget install -e --id "SABnzbdTeam.SABnzbd"
-    winget install -e --id "qBittorrent.qBittorrent"
-    winget install -e --id "AppWork.JDownloader" # software installs to Program Files but shortcuts to user!?
-    winget install -e --id "TeamSonarr.Sonarr" --override "/silent /mergetasks=startupshortcut"
-    winget install -e --id "TeamRadarr.Radarr" --override "/silent /mergetasks=startupshortcut"
-    winget install -e --id "TeamLidarr.Lidarr" --override "/silent /mergetasks=startupshortcut"
-    winget install -e --id "TeamReadarr.Readarr" --override "/silent /mergetasks=startupshortcut"
-    winget install -e --id "TeamProwlarr.Prowlarr" --override "/silent /mergetasks=startupshortcut"
-
-    # pin self-updating / problematically-versioned items
-    winget pin add -e --id "Plex.PlexMediaServer"
-    winget pin add -e --id "TeamSonarr.Sonarr"
-    winget pin add -e --id "TeamRadarr.Radarr"
-    winget pin add -e --id "TeamLidarr.Lidarr"
-    winget pin add -e --id "TeamReadarr.Readarr"
-    winget pin add -e --id "TeamProwlarr.Prowlarr"
-}
+$system_packages | ForEach-Object { if ($_) { winget install --scope machine -e --id $_ }}
+$user_packages | ForEach-Object { if ($_) { winget install --scope machine -e --id $_ }}
