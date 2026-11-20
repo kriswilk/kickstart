@@ -8,6 +8,7 @@ $system_packages = @(
     # core
     "7zip.7zip",
     "Git.Git",
+    "JesseDuffield.lazygit",
     "AutoHotkey.AutoHotkey",
     "Microsoft.OneDrive",
     "9NZWS5X28P0J", #.......................... 1password
@@ -71,6 +72,7 @@ $system_packages = @(
 
     # text
     # "calibre.calibre",
+    "sinelaw.fresh-editor",
     "KDE.Okular",
     "JohnMacFarlane.Pandoc",
 
