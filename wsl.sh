@@ -10,6 +10,8 @@ sudo apt -y update
 sudo apt -y upgrade
 
 ### INSTALL RUST ###
+# rust needs a C linker, which rustup doesn't provide
+sudo apt -y install build-essential
 # unattended with "-s -- -y"
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
