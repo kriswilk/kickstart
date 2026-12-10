@@ -98,5 +98,17 @@ $user_packages = @(
     "PrismLauncher.PrismLauncher"
 "")
 
-$system_packages | ForEach-Object { if ($_) { winget install --scope machine -e --silent --accept-package-agreements --accept-source-agreements --id $_ }}
-$user_packages | ForEach-Object { if ($_) { winget install --scope user -e --silent --accept-package-agreements --accept-source-agreements --id $_ }}
+$options = "-e", "--silent", "--accept-package-agreements", "--accept-source-agreements"
+$ok = 0, -1978335189 # success, or already installed and up to date
+$failed = @()
+
+$system_packages | ForEach-Object { if ($_) {
+    winget install --scope machine @options --id $_
+    if ($LASTEXITCODE -notin $ok) { $failed += $_ }
+}}
+$user_packages | ForEach-Object { if ($_) {
+    winget install --scope user @options --id $_
+    if ($LASTEXITCODE -notin $ok) { $failed += $_ }
+}}
+
+if ($failed) { Write-Warning "Failed to install: $($failed -join ', ')" }
