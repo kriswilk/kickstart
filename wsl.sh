@@ -8,8 +8,6 @@ echo >> ~/.bashrc
 ### UPDATES ###
 sudo apt -y update
 sudo apt -y upgrade
-sudo apt -y clean
-sudo apt -y autoremove
 
 ### INSTALL RUST ###
 # unattended with "-s -- -y"
@@ -44,3 +42,7 @@ sudo apt-get update
 sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 # add the current user to docker group (for convenience)
 sudo usermod -aG docker $USER
+
+### CLEANUP ###
+sudo apt -y autoremove
+sudo apt -y clean
