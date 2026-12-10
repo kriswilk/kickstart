@@ -98,5 +98,5 @@ $user_packages = @(
     "PrismLauncher.PrismLauncher"
 "")
 
-$system_packages | ForEach-Object { if ($_) { winget install --scope machine -e --id $_ }}
-$user_packages | ForEach-Object { if ($_) { winget install --scope user -e --id $_ }}
+$system_packages | ForEach-Object { if ($_) { winget install --scope machine -e --silent --accept-package-agreements --accept-source-agreements --id $_ }}
+$user_packages | ForEach-Object { if ($_) { winget install --scope user -e --silent --accept-package-agreements --accept-source-agreements --id $_ }}
