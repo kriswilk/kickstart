@@ -99,4 +99,4 @@ $user_packages = @(
 "")
 
 $system_packages | ForEach-Object { if ($_) { winget install --scope machine -e --id $_ }}
-$user_packages | ForEach-Object { if ($_) { winget install --scope machine -e --id $_ }}
+$user_packages | ForEach-Object { if ($_) { winget install --scope user -e --id $_ }}
