@@ -11,7 +11,6 @@ $system_packages = @(
     "JesseDuffield.lazygit",
     "AutoHotkey.AutoHotkey",
     "Microsoft.OneDrive",
-    "9NZWS5X28P0J", #.......................... 1password
 
     # browser
     "Google.Chrome",
@@ -94,6 +93,7 @@ $system_packages = @(
 "")
 
 $user_packages = @(
+    "AgileBits.1Password",
     "Microsoft.WindowsTerminal",
     "PrismLauncher.PrismLauncher"
 "")
