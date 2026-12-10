@@ -8,7 +8,7 @@ iwr https://kriswilk.github.io/kickstart/windows.ps1 | iex
 ```
 
 ### WSL
-A minimal setup script for WSL, including rust, uv, and starship. On a fresh WSL instance, run:
+A minimal setup script for WSL, including rust, uv, starship and docker. On a fresh WSL instance, run:
 
 ```
 curl https://kriswilk.github.io/kickstart/wsl.sh | bash
